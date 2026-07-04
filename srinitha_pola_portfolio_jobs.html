@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srinitha Pola — AI & Data Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & TOKENS ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0D1B2A;
+  --navy-2:  #162233;
+  --navy-3:  #1E2E42;
+  --teal:    #00C2B5;
+  --teal-d:  #009E93;
+  --teal-l:  rgba(0,194,181,.12);
+  --sand:    #F7F3EE;
+  --sand-2:  #EDE8E0;
+  --cream:   #FDFCFA;
+  --ink:     #0D1B2A;
+  --ink-2:   #3A4F63;
+  --ink-3:   #7A8FA0;
+  --border:  rgba(13,27,42,.09);
+  --border-l: rgba(255,255,255,.10);
+
+  --serif:  'Fraunces', Georgia, serif;
+  --body:   'Inter', sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--body); background: var(--cream); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+/* ─── NAV ─────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 3.5rem;
+  background: rgba(13,27,42,.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-l);
+}
+.nav-logo {
+  font-family: var(--mono); font-size: .78rem; color: rgba(255,255,255,.45); letter-spacing: .06em;
+}
+.nav-logo strong { color: var(--teal); font-weight: 500; }
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: .78rem; color: rgba(255,255,255,.55); text-decoration: none;
+  transition: color .2s; letter-spacing: .02em;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta {
+  font-family: var(--mono); font-size: .72rem;
+  padding: 6px 16px; border-radius: 5px;
+  background: var(--teal); color: var(--navy); font-weight: 500;
+  text-decoration: none; transition: background .2s; white-space: nowrap;
+}
+.nav-cta:hover { background: #00ddd0; }
+
+/* ─── HERO ────────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 7rem 3.5rem 4rem;
+  gap: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle grid texture */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,194,181,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,194,181,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-family: var(--mono); font-size: .7rem; color: var(--teal);
+  letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 28px; height: 1px; background: var(--teal);
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(3.2rem, 5vw, 5.5rem);
+  font-weight: 300; line-height: 1.05; color: #fff; margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: italic; color: var(--teal); font-weight: 300; }
+.hero-sub {
+  font-size: 1.02rem; color: rgba(255,255,255,.58); line-height: 1.8;
+  font-weight: 300; max-width: 520px; margin-bottom: 2.5rem;
+}
+.hero-sub strong { color: rgba(255,255,255,.85); font-weight: 500; }
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: .1rem; margin-bottom: 2.5rem;
+}
+.hs {
+  padding: .9rem; border: 1px solid var(--border-l); background: rgba(255,255,255,.03);
+}
+.hs:first-child { border-radius: 8px 0 0 8px; }
+.hs:last-child  { border-radius: 0 8px 8px 0; }
+.hs-val { font-family: var(--serif); font-size: 1.5rem; color: var(--teal); line-height: 1; margin-bottom: 3px; }
+.hs-key { font-family: var(--mono); font-size: .58rem; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .1em; }
+
+.hero-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .6rem 1.4rem; border-radius: 6px; font-size: .8rem;
+  font-weight: 500; text-decoration: none; transition: all .2s;
+  border: 1px solid transparent; cursor: pointer; font-family: var(--body);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--teal); color: var(--navy); border-color: var(--teal); }
+.btn-primary:hover { background: #00ddd0; }
+.btn-ghost { background: transparent; color: rgba(255,255,255,.7); border-color: var(--border-l); }
+.btn-ghost:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+
+/* Constellation SVG on right */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+#constellation { width: 100%; max-width: 480px; height: 420px; }
+.node-circle { transition: r .3s; cursor: default; }
+.node-label { font-family: var(--mono); pointer-events: none; }
+.node-group:hover .node-circle { r: 14; }
+
+/* ─── SECTION SHELL ───────────────────────────────────────────── */
+section { padding: 6rem 3.5rem; }
+.sec-eyebrow {
+  font-family: var(--mono); font-size: .65rem; color: var(--teal);
+  letter-spacing: .18em; text-transform: uppercase; margin-bottom: .9rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.sec-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--teal); }
+.sec-title {
+  font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 300; color: var(--ink); margin-bottom: 3rem; line-height: 1.15;
+}
+.sec-title em { font-style: italic; color: #2d6a8a; }
+
+/* ─── ABOUT ───────────────────────────────────────────────────── */
+#about { background: var(--sand); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: start; }
+.about-body p { font-size: .97rem; color: var(--ink-2); line-height: 1.85; margin-bottom: 1.2rem; font-weight: 300; }
+.about-body p strong { color: var(--ink); font-weight: 500; }
+.about-body p em { font-style: italic; color: #2d6a8a; }
+
+/* Skills matrix */
+.skills-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+.sk-group-label {
+  font-family: var(--mono); font-size: .6rem; color: var(--ink-3);
+  text-transform: uppercase; letter-spacing: .12em; margin-bottom: .55rem;
+}
+.sk-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip {
+  font-family: var(--mono); font-size: .68rem;
+  padding: 4px 11px; border-radius: 20px;
+  background: white; border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+.chip.hi { background: var(--teal-l); border-color: rgba(0,194,181,.3); color: var(--teal-d); }
+
+/* Research interests grid */
+.ri-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; margin-top: 2rem; }
+.ri-card {
+  background: white; border: 1px solid var(--border); border-radius: 10px;
+  padding: .9rem 1rem; display: flex; align-items: flex-start; gap: .65rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.ri-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(13,27,42,.07); }
+.ri-icon { font-size: 1.1rem; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+.ri-name { font-size: .82rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.ri-sub { font-size: .7rem; color: var(--ink-3); font-weight: 300; margin-top: 1px; }
+
+/* ─── EXPERIENCE ──────────────────────────────────────────────── */
+#experience { background: var(--cream); }
+.exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.exp-timeline::before {
+  content: ''; position: absolute; left: 120px; top: 12px; bottom: 12px;
+  width: 1px; background: linear-gradient(to bottom, var(--teal), var(--border), transparent);
+}
+.exp-item { display: grid; grid-template-columns: 120px 1fr; gap: 2.5rem; padding-bottom: 2.5rem; }
+.exp-item:last-child { padding-bottom: 0; }
+.exp-when {
+  font-family: var(--mono); font-size: .62rem; color: var(--ink-3);
+  text-align: right; padding-top: 3px; line-height: 1.6;
+}
+.exp-body { padding-left: 2rem; }
+.exp-dot {
+  position: absolute; left: 108px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--teal); border: 3px solid var(--cream);
+  margin-top: 4px;
+}
+.exp-role { font-family: var(--serif); font-size: 1.15rem; font-weight: 300; color: var(--ink); margin-bottom: 2px; }
+.exp-org { font-size: .84rem; color: #2d6a8a; font-weight: 500; margin-bottom: .8rem; }
+.exp-pts { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+.exp-pts li {
+  font-size: .84rem; color: var(--ink-2); font-weight: 300; line-height: 1.7;
+  padding-left: 1.1rem; position: relative;
+}
+.exp-pts li::before {
+  content: '→'; position: absolute; left: 0; color: var(--teal); font-size: .75rem; top: 1px;
+}
+
+/* ─── RESEARCH ────────────────────────────────────────────────── */
+#research { background: var(--navy); }
+#research .sec-title { color: white; }
+#research .sec-title em { color: var(--teal); }
+.research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.rcard {
+  background: rgba(255,255,255,.04); border: 1px solid var(--border-l);
+  border-radius: 12px; padding: 1.75rem; display: flex; flex-direction: column; gap: .85rem;
+  position: relative; overflow: hidden; transition: transform .2s, background .2s;
+}
+.rcard::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--teal), rgba(0,194,181,.2));
+}
+.rcard:hover { transform: translateY(-3px); background: rgba(255,255,255,.07); }
+.rcard-badge {
+  font-family: var(--mono); font-size: .6rem; padding: 3px 10px;
+  border-radius: 20px; width: fit-content; letter-spacing: .06em;
+}
+.rb-pub { background: rgba(0,194,181,.15); color: var(--teal); }
+.rb-patent { background: rgba(255,210,120,.15); color: #ffd278; }
+.rb-ongoing { background: rgba(150,180,255,.15); color: #96b4ff; }
+.rcard-title {
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 300;
+  color: white; line-height: 1.4;
+}
+.rcard-venue { font-size: .78rem; color: rgba(255,255,255,.45); }
+.rcard-desc { font-size: .82rem; color: rgba(255,255,255,.55); font-weight: 300; line-height: 1.7; flex: 1; }
+.rcard-links { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .1rem; }
+.rlink {
+  font-family: var(--mono); font-size: .6rem; padding: 3px 10px;
+  border-radius: 5px; border: 1px solid var(--border-l);
+  color: rgba(255,255,255,.45); text-decoration: none; transition: all .2s;
+}
+.rlink:hover { border-color: var(--teal); color: var(--teal); }
+.rlink.primary { background: var(--teal); color: var(--navy); border-color: var(--teal); }
+.rlink.primary:hover { background: #00ddd0; }
+
+/* ─── PROJECTS ────────────────────────────────────────────────── */
+#projects { background: var(--sand); }
+
+.filter-strip { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.fchip {
+  font-family: var(--mono); font-size: .65rem;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid var(--border); background: white;
+  color: var(--ink-3); cursor: pointer; transition: all .2s; letter-spacing: .03em;
+}
+.fchip:hover, .fchip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+
+.toggle-all-row { display: flex; justify-content: center; margin-top: 2.5rem; }
+.toggle-all-btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .75rem 1.75rem;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .06em;
+  background: var(--navy); color: #fff; border: 1px solid var(--navy);
+  border-radius: 30px; cursor: pointer; transition: background .2s, transform .2s;
+}
+.toggle-all-btn:hover { background: #1a2d44; transform: translateY(-1px); }
+.toggle-all-icon { display: inline-block; transition: transform .3s ease; font-size: .8rem; }
+.toggle-all-btn.open .toggle-all-icon { transform: rotate(180deg); }
+
+.all-projects-wrap {
+  overflow: hidden; max-height: 0; opacity: 0;
+  transition: max-height .6s ease, opacity .5s ease, margin-top .5s ease;
+  margin-top: 0;
+}
+.all-projects-wrap.open {
+  max-height: 20000px; opacity: 1; margin-top: 2.5rem;
+}
+.all-projects-wrap .filter-strip { margin-top: .5rem; }
+.pcard {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.6rem; display: flex; flex-direction: column; gap: .8rem;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.pcard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--teal), rgba(0,194,181,.2));
+  opacity: 0; transition: opacity .3s;
+}
+.pcard:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(13,27,42,.09); border-color: rgba(13,27,42,.16); }
+.pcard:hover::before { opacity: 1; }
+.pcard.hide { display: none; }
+
+.pcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+.pcard-sem { font-family: var(--mono); font-size: .6rem; color: var(--ink-3); }
+.pcard-domain {
+  font-family: var(--mono); font-size: .59rem; padding: 2px 9px;
+  border-radius: 20px; white-space: nowrap;
+}
+.d-ml   { background: #e4f5f0; color: #0a6048; }
+.d-nlp  { background: #f0e4f5; color: #5a0a82; }
+.d-hpc  { background: #f5ede4; color: #824a0a; }
+.d-iot  { background: #e4eef5; color: #0a3a82; }
+.d-algo { background: #f5f5e4; color: #5a5a0a; }
+.d-sys  { background: #e4e4f5; color: #2a0a82; }
+.d-sec  { background: #f5e4e4; color: #820a0a; }
+.d-sig  { background: #e4f5f5; color: #0a5a5a; }
+.d-hw   { background: #f5e4f0; color: #820a4a; }
+
+.pcard-title { font-family: var(--serif); font-size: 1.08rem; font-weight: 300; color: var(--ink); line-height: 1.35; }
+.pcard-course { font-family: var(--mono); font-size: .58rem; color: var(--teal-d); }
+.pcard-desc { font-size: .82rem; color: var(--ink-2); line-height: 1.7; font-weight: 300; flex: 1; }
+
+.pcard-metric {
+  font-family: var(--mono); font-size: .68rem; color: var(--teal-d);
+  background: var(--teal-l); border: 1px solid rgba(0,194,181,.25);
+  padding: 3px 10px; border-radius: 20px; width: fit-content;
+}
+.pcard-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.pcard-chip {
+  font-family: var(--mono); font-size: .58rem;
+  background: var(--sand); border: 1px solid var(--border);
+  color: var(--ink-3); padding: 2px 8px; border-radius: 20px;
+}
+.pcard-links { display: flex; gap: .4rem; }
+.pcard-link {
+  font-family: var(--mono); font-size: .6rem;
+  padding: 3px 10px; border-radius: 5px;
+  border: 1px solid var(--border); color: var(--ink-3);
+  text-decoration: none; transition: all .2s;
+}
+.pcard-link:hover { border-color: var(--navy); color: var(--navy); }
+
+/* ─── ACHIEVEMENTS ────────────────────────────────────────────── */
+#achievements { background: var(--cream); }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.acard {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+  transition: transform .2s, box-shadow .2s;
+}
+.acard:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,27,42,.07); }
+.acard-icon {
+  width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+}
+.ic-pub    { background: #e4f5f0; }
+.ic-patent { background: #f5ede4; }
+.ic-hack   { background: #e4eef5; }
+.ic-org    { background: #f5e4ee; }
+.acard-title { font-weight: 500; font-size: .84rem; color: var(--ink); margin-bottom: 3px; line-height: 1.4; }
+.acard-when { font-family: var(--mono); font-size: .58rem; color: var(--ink-3); margin-bottom: .4rem; }
+.acard-desc { font-size: .77rem; color: var(--ink-2); font-weight: 300; line-height: 1.6; }
+.acard-badge {
+  display: inline-block; margin-top: .5rem;
+  font-family: var(--mono); font-size: .55rem;
+  padding: 2px 8px; border-radius: 20px;
+  background: var(--teal-l); color: var(--teal-d); letter-spacing: .05em;
+}
+
+/* ─── EDUCATION ───────────────────────────────────────────────── */
+#education { background: var(--sand); }
+.edu-list { display: flex; flex-direction: column; gap: 0; }
+.edu-item {
+  display: grid; grid-template-columns: 120px 1fr;
+  gap: 2.5rem; padding-bottom: 2.5rem; margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.edu-yr { font-family: var(--mono); font-size: .63rem; color: var(--ink-3); line-height: 1.6; padding-top: 4px; }
+.edu-deg { font-family: var(--serif); font-size: 1.25rem; font-weight: 300; color: var(--ink); margin-bottom: 3px; }
+.edu-school { font-size: .86rem; color: #2d6a8a; font-weight: 500; margin-bottom: .3rem; }
+.edu-score { font-family: var(--mono); font-size: .68rem; color: var(--ink-3); margin-bottom: .7rem; }
+.edu-score span { color: var(--teal-d); font-weight: 500; }
+.edu-note { font-size: .8rem; color: var(--ink-3); font-style: italic; font-weight: 300; }
+
+/* ─── CONTACT ─────────────────────────────────────────────────── */
+#contact {
+  background: var(--navy);
+  background-image: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,194,181,.06) 0%, transparent 70%);
+}
+#contact .sec-title { color: white; }
+#contact .sec-title em { color: var(--teal); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-body p { font-size: .97rem; color: rgba(255,255,255,.55); font-weight: 300; line-height: 1.85; margin-bottom: .9rem; }
+.contact-body p strong { color: rgba(255,255,255,.8); font-weight: 500; }
+.contact-links { display: flex; flex-direction: column; gap: .65rem; }
+.clink {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .95rem 1.25rem; border: 1px solid var(--border-l); border-radius: 8px;
+  color: white; text-decoration: none; font-size: .84rem;
+  transition: all .2s; background: rgba(255,255,255,.03);
+}
+.clink:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+.clink-icon { font-size: 1rem; flex-shrink: 0; }
+.clink-label { font-family: var(--mono); font-size: .55rem; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 1px; }
+
+footer {
+  background: var(--navy); border-top: 1px solid rgba(255,255,255,.06);
+  padding: 1.8rem 3.5rem; display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-family: var(--mono); font-size: .6rem; color: rgba(255,255,255,.25); letter-spacing: .05em; }
+
+/* ─── UTILITIES ───────────────────────────────────────────────── */
+.divider { height: 1px; background: linear-gradient(90deg, var(--border) 0%, transparent 100%); margin: 0 3.5rem; }
+
+/* ─── ANIMATIONS ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow  { animation: fadeUp .5s .1s both; }
+.hero h1       { animation: fadeUp .6s .25s both; }
+.hero-sub      { animation: fadeUp .6s .4s both; }
+.hero-stats    { animation: fadeUp .6s .55s both; }
+.hero-cta      { animation: fadeUp .6s .7s both; }
+.hero-right    { animation: fadeUp .8s .5s both; }
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: .9rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+  .hero-right { display: none; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .hs:first-child { border-radius: 8px 0 0 0; }
+  .hs:last-child  { border-radius: 0 0 8px 0; }
+  section { padding: 4rem 1.5rem; }
+  .divider { margin: 0 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .ri-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .exp-timeline::before { left: 0; }
+  .exp-item { grid-template-columns: 1fr; gap: .4rem; }
+  .exp-when { text-align: left; }
+  .exp-dot { display: none; }
+  .exp-body { padding-left: 0; }
+  .edu-item { grid-template-columns: 1fr; gap: .4rem; }
+  footer { flex-direction: column; gap: .5rem; text-align: center; padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><strong>SP</strong> &nbsp;/&nbsp; portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="Pola_Srinitha.pdf" class="nav-cta" download>↓ Resume</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">B.Tech AI &amp; Data Science &nbsp;·&nbsp; Amrita Vishwa Vidyapeetham</div>
+    <h1>Srinitha<br><em>Pola</em></h1>
+    <p class="hero-sub">
+      Final-year AI &amp; Data Science engineer with a track record in <strong>Medical AI, Computer Vision</strong>, and <strong>Large Language Models</strong>. Published researcher, patent applicant, and two-time hackathon finalist — seeking full-time roles in <strong>Data Science, Machine Learning, and AI Engineering</strong>.
+    </p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-val">8.8</div><div class="hs-key">CGPA / 10</div></div>
+      <div class="hs"><div class="hs-val">22+</div><div class="hs-key">Projects</div></div>
+      <div class="hs"><div class="hs-val">1</div><div class="hs-key">Publication</div></div>
+      <div class="hs"><div class="hs-val">2027</div><div class="hs-key">Graduating</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="Pola_Srinitha.pdf" class="btn btn-primary" download>↓ Download Resume</a>
+      <a href="https://github.com/srinitha-pola" class="btn btn-ghost" target="_blank">GitHub ↗</a>
+      <a href="https://tinyurl.com/srinitha" class="btn btn-ghost" target="_blank">LinkedIn ↗</a>
+      <a href="mailto:polasrinitha@gmail.com" class="btn btn-ghost">✉ Email</a>
+    </div>
+  </div>
+
+  <!-- Skill constellation -->
+  <div class="hero-right">
+    <svg id="constellation" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00C2B5" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#00C2B5" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="blur">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+        </filter>
+      </defs>
+
+      <!-- Edges -->
+      <g stroke="rgba(0,194,181,0.18)" stroke-width="1">
+        <line x1="240" y1="200" x2="120" y2="80"/>
+        <line x1="240" y1="200" x2="360" y2="80"/>
+        <line x1="240" y1="200" x2="80"  y2="220"/>
+        <line x1="240" y1="200" x2="400" y2="220"/>
+        <line x1="240" y1="200" x2="160" y2="340"/>
+        <line x1="240" y1="200" x2="330" y2="350"/>
+        <line x1="240" y1="200" x2="240" y2="60"/>
+        <line x1="120" y1="80"  x2="240" y2="60"/>
+        <line x1="360" y1="80"  x2="240" y2="60"/>
+        <line x1="80"  y1="220" x2="160" y2="340"/>
+        <line x1="400" y1="220" x2="330" y2="350"/>
+      </g>
+
+      <!-- Glow center -->
+      <circle cx="240" cy="200" r="60" fill="url(#glow)"/>
+
+      <!-- Nodes -->
+      <!-- Center: Medical AI -->
+      <g class="node-group">
+        <circle cx="240" cy="200" r="22" fill="#00C2B5" opacity=".15"/>
+        <circle cx="240" cy="200" r="10" fill="#00C2B5" class="node-circle"/>
+        <text x="240" y="226" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="11" font-family="JetBrains Mono, monospace" class="node-label">Medical AI</text>
+      </g>
+
+      <!-- Computer Vision -->
+      <g class="node-group">
+        <circle cx="120" cy="80" r="14" fill="rgba(0,194,181,.1)"/>
+        <circle cx="120" cy="80" r="7" fill="#00C2B5" opacity=".7" class="node-circle"/>
+        <text x="120" y="62" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="9.5" font-family="JetBrains Mono, monospace" class="node-label">Computer</text>
+        <text x="120" y="74" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="9.5" font-family="JetBrains Mono, monospace" class="node-label">Vision</text>
+      </g>
+
+      <!-- LLMs -->
+      <g class="node-group">
+        <circle cx="360" cy="80" r="14" fill="rgba(0,194,181,.1)"/>
+        <circle cx="360" cy="80" r="7" fill="#00C2B5" opacity=".7" class="node-circle"/>
+        <text x="360" y="62" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="9.5" font-family="JetBrains Mono, monospace" class="node-label">LLMs</text>
+      </g>
+
+      <!-- HPC -->
+      <g class="node-group">
+        <circle cx="80" cy="220" r="12" fill="rgba(0,194,181,.08)"/>
+        <circle cx="80" cy="220" r="6" fill="#00C2B5" opacity=".55" class="node-circle"/>
+        <text x="46" y="224" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="JetBrains Mono, monospace" class="node-label">HPC</text>
+      </g>
+
+      <!-- Robotics -->
+      <g class="node-group">
+        <circle cx="400" cy="220" r="12" fill="rgba(0,194,181,.08)"/>
+        <circle cx="400" cy="220" r="6" fill="#00C2B5" opacity=".55" class="node-circle"/>
+        <text x="437" y="224" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="JetBrains Mono, monospace" class="node-label">Robotics</text>
+      </g>
+
+      <!-- NLP -->
+      <g class="node-group">
+        <circle cx="160" cy="340" r="12" fill="rgba(0,194,181,.08)"/>
+        <circle cx="160" cy="340" r="6" fill="#00C2B5" opacity=".55" class="node-circle"/>
+        <text x="160" y="358" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="JetBrains Mono, monospace" class="node-label">NLP</text>
+      </g>
+
+      <!-- Data Analytics -->
+      <g class="node-group">
+        <circle cx="330" cy="350" r="12" fill="rgba(0,194,181,.08)"/>
+        <circle cx="330" cy="350" r="6" fill="#00C2B5" opacity=".55" class="node-circle"/>
+        <text x="330" y="368" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="JetBrains Mono, monospace" class="node-label">Analytics</text>
+      </g>
+
+      <!-- XAI -->
+      <g class="node-group">
+        <circle cx="240" cy="60" r="11" fill="rgba(0,194,181,.08)"/>
+        <circle cx="240" cy="60" r="5.5" fill="#00C2B5" opacity=".55" class="node-circle"/>
+        <text x="240" y="44" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="9" font-family="JetBrains Mono, monospace" class="node-label">Explainable AI</text>
+      </g>
+
+      <!-- Decorative floating dots -->
+      <circle cx="190" cy="140" r="2" fill="rgba(0,194,181,.25)"/>
+      <circle cx="300" cy="130" r="2" fill="rgba(0,194,181,.2)"/>
+      <circle cx="150" cy="270" r="2" fill="rgba(0,194,181,.2)"/>
+      <circle cx="360" cy="300" r="2" fill="rgba(0,194,181,.18)"/>
+      <circle cx="410" cy="140" r="1.5" fill="rgba(0,194,181,.15)"/>
+      <circle cx="70"  cy="140" r="1.5" fill="rgba(0,194,181,.15)"/>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-eyebrow">01 — About</div>
+  <h2 class="sec-title">Engineer by training,<br><em>researcher</em> by practice</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>
+        I'm <strong>Srinitha Pola</strong>, a final-year B.Tech student in Artificial Intelligence and Data Science at Amrita Vishwa Vidyapeetham, Coimbatore (CGPA: <strong>8.8 / 10</strong>). I bring together strong mathematical foundations — 96.6% in Intermediate, 10.0 CGPA in secondary school — with hands-on research experience across deep learning, NLP, HPC, robotics, and cybersecurity.
+      </p>
+      <p>
+        Currently, I work as a <strong>Research Intern at Amrita Institute of Medical Science</strong>, building LLM-integrated chest X-ray diagnostic systems that bridge clinical AI with real medical practice. I have a peer-reviewed conference publication, a pending Indian patent, and two hackathon finalist honours.
+      </p>
+      <p>
+        My goal is to bring this research foundation into industry as a <strong>Data Scientist or Machine Learning Engineer</strong>, applying statistical modelling, healthcare informatics, and <em>explainable AI</em> to build systems that clinicians and decision-makers can trust.
+      </p>
+
+      <div class="ri-grid" style="margin-top:2.2rem;">
+        <div class="ri-card"><div class="ri-icon">🫁</div><div><div class="ri-name">Medical AI</div><div class="ri-sub">X-ray, LLM Diagnostics</div></div></div>
+        <div class="ri-card"><div class="ri-icon">📊</div><div><div class="ri-name">Data Analytics</div><div class="ri-sub">Statistical Modelling</div></div></div>
+        <div class="ri-card"><div class="ri-icon">👁️</div><div><div class="ri-name">Computer Vision</div><div class="ri-sub">Detection, Segmentation</div></div></div>
+        <div class="ri-card"><div class="ri-icon">🧠</div><div><div class="ri-name">LLMs &amp; NLP</div><div class="ri-sub">Reasoning, Generation</div></div></div>
+        <div class="ri-card"><div class="ri-icon">🔍</div><div><div class="ri-name">Explainable AI</div><div class="ri-sub">Interpretability, Trust</div></div></div>
+        <div class="ri-card"><div class="ri-icon">🏥</div><div><div class="ri-name">Health Informatics</div><div class="ri-sub">Clinical AI Systems</div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-panel">
+      <div>
+        <p class="sk-group-label">Programming Languages</p>
+        <div class="sk-chips">
+          <span class="chip hi">Python</span><span class="chip">C</span><span class="chip">MATLAB</span><span class="chip">Scala</span><span class="chip">HTML/CSS</span><span class="chip">PostgreSQL</span>
+        </div>
+      </div>
+      <div>
+        <p class="sk-group-label">AI / ML / Deep Learning</p>
+        <div class="sk-chips">
+          <span class="chip hi">CNNs</span><span class="chip hi">LLMs</span><span class="chip hi">RAG</span><span class="chip hi">BERT</span><span class="chip">Agentic AI</span><span class="chip">GANs</span><span class="chip">CART</span>
+        </div>
+      </div>
+      <div>
+        <p class="sk-group-label">Data &amp; Frameworks</p>
+        <div class="sk-chips">
+          <span class="chip hi">PyTorch</span><span class="chip hi">TensorFlow</span><span class="chip hi">pandas</span><span class="chip">NumPy</span><span class="chip">OpenCV</span><span class="chip">scikit-learn</span><span class="chip">Spark</span><span class="chip">Hadoop</span>
+        </div>
+      </div>
+      <div>
+        <p class="sk-group-label">Systems &amp; Hardware</p>
+        <div class="sk-chips">
+          <span class="chip">ROS</span><span class="chip">CUDA</span><span class="chip">MPI</span><span class="chip">OpenMP</span><span class="chip">PlutoSDR</span><span class="chip">ESP32</span><span class="chip">HDL</span>
+        </div>
+      </div>
+      <div>
+        <p class="sk-group-label">Languages Spoken</p>
+        <div class="sk-chips">
+          <span class="chip hi">English</span><span class="chip hi">Telugu</span><span class="chip">Hindi</span><span class="chip">Tamil (Basic)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-eyebrow">02 — Experience</div>
+  <h2 class="sec-title">Research &amp; <em>professional work</em></h2>
+  <div class="exp-timeline" style="position:relative;">
+    <div class="exp-item">
+      <div class="exp-when">Jun 2025 – Present<br>Part Time<br>Coimbatore</div>
+      <div style="position:relative;">
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-role">Research Intern — AI Developer</div>
+          <div class="exp-org">Amrita Institute of Medical Science, Coimbatore</div>
+          <ul class="exp-pts">
+            <li>Engineered a supervised deep learning classifier using CXR Foundation Model embeddings, achieving an AUROC of 0.95 for chest disease prediction.</li>
+            <li>Integrated LLM-based reasoning on top of the classifier to generate clinical-grade diagnostic interpretations of chest X-rays.</li>
+            <li>Utilised Spark, Hadoop, and LLM technologies to support large-scale healthcare data processing and model training workflows.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="sec-eyebrow">03 — Research</div>
+  <h2 class="sec-title">Publications, patents<br>&amp; <em>ongoing work</em></h2>
+  <div class="research-grid">
+
+    <div class="rcard">
+      <span class="rcard-badge rb-pub">📄 Conference Paper</span>
+      <h3 class="rcard-title">Comparative Evaluation of A*, RRT and DWA for Autonomous Robot Navigation with Real-Time Intruder Detection</h3>
+      <p class="rcard-venue">SISCON 2025 — 1st International Conference on Smart and Intelligent Systems · 19 Dec 2025</p>
+      <p class="rcard-desc">Comprehensive evaluation of three path-planning algorithms on a four-wheeled ROS-based autonomous robot, integrated with Faster R-CNN real-time intruder detection. Metrics: path length, computation time, and mission success rate.</p>
+      <div class="rcard-links">
+        <a href="https://github.com/srinitha-pola" class="rlink" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <span class="rcard-badge rb-patent">💡 Patent</span>
+      <h3 class="rcard-title">Intelligent Medical Report Analysis and Health Recommendation System</h3>
+      <p class="rcard-venue">Indian Patents · Application No. 202541059692 · Filed, Pending</p>
+      <p class="rcard-desc">Patent application for an AI system that analyses medical reports and generates personalised health recommendations. Currently pending with the Indian Patent Office.</p>
+      <div class="rcard-links">
+        <span class="rlink" style="cursor:default;opacity:.55">Filed · Pending</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <span class="rcard-badge rb-ongoing">🔬 Ongoing Research</span>
+      <h3 class="rcard-title">LLM-Integrated Chest X-ray Diagnostic System</h3>
+      <p class="rcard-venue">Amrita Institute of Medical Science · Jun 2025 – Present</p>
+      <p class="rcard-desc">Supervised deep learning classifier built on CXR Foundation Model embeddings for chest disease prediction, achieving an AUROC of 0.95. Combined with LLM-based reasoning to generate clinical-grade diagnostic interpretations, using Spark and Hadoop for large-scale healthcare data processing.</p>
+      <div class="rcard-links">
+        <a href="https://github.com/srinitha-pola" class="rlink" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider" style="background:linear-gradient(90deg,rgba(255,255,255,.1),transparent);margin:0 3.5rem;"></div>
+
+<!-- PROJECTS -->
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-eyebrow">04 — Projects</div>
+  <h2 class="sec-title">Featured <em>projects</em></h2>
+
+  <div class="proj-grid">
+
+    <div class="pcard" data-d="ml">
+      <div class="pcard-top"><span class="pcard-sem">2026 · Computer Vision</span><span class="pcard-domain d-ml">Edge AI / CV</span></div>
+      <h3 class="pcard-title">Insulator Defect Detection using Hybrid Object Detection</h3>
+      <p class="pcard-course">Hybrid YOLO–Vision Transformer</p>
+      <p class="pcard-desc">Hybrid YOLO-Vision Transformer model for detecting insulator defects in power infrastructure, cutting model size by 44.8% (2.5M → 1.38M parameters) while improving accuracy. Optimised for real-time deployment on Jetson Nano and Raspberry Pi, using few-shot learning to perform well on limited labelled data.</p>
+      <div class="pcard-metric">0.98 mAP@0.5</div>
+      <div class="pcard-chips"><span class="pcard-chip">YOLO</span><span class="pcard-chip">Vision Transformer</span><span class="pcard-chip">Few-Shot Learning</span><span class="pcard-chip">Jetson Nano</span><span class="pcard-chip">Edge AI</span></div>
+      <!--- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+    </div>
+
+    <div class="pcard" data-d="ml">
+      <div class="pcard-top"><span class="pcard-sem">2024 · Deep Learning</span><span class="pcard-domain d-ml">Deep Learning</span></div>
+      <h3 class="pcard-title">Anomaly Detection in Railways</h3>
+      <p class="pcard-course">DL Paper · Amrita Vishwa Vidyapeetham</p>
+      <p class="pcard-desc">Autoencoder-based system detecting speed and vibration anomalies in railway operations. Trained on normal speed data (0–200 km/h); reconstruction error flags anomalies and triggers real-time alerts. Integrated with Automatic Block Signalling and collision detection.</p>
+      <div class="pcard-metric">98% accuracy</div>
+      <div class="pcard-chips"><span class="pcard-chip">Autoencoders</span><span class="pcard-chip">ABS</span><span class="pcard-chip">Ensembling</span><span class="pcard-chip">Safety-Critical AI</span></div>
+      <!--- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+    </div>
+
+    <div class="pcard" data-d="ml">
+      <div class="pcard-top"><span class="pcard-sem">2025 · CV</span><span class="pcard-domain d-ml">Computer Vision</span></div>
+      <h3 class="pcard-title">Rainfall Prediction from Cloud Images</h3>
+      <p class="pcard-course">Computer Vision / Deep Learning</p>
+      <p class="pcard-desc">MobileNet-based computer vision model predicting rainfall intensity directly from ground-based sky photographs — no satellite data needed. Lightweight architecture with strong potential for low-cost real-time weather forecasting in resource-constrained regions.</p>
+      <div class="pcard-metric">96.05% accuracy</div>
+      <div class="pcard-chips"><span class="pcard-chip">MobileNet</span><span class="pcard-chip">Image Classification</span><span class="pcard-chip">Weather Forecasting</span></div>
+      <!--- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+    </div>
+
+    <div class="pcard" data-d="hpc">
+      <div class="pcard-top"><span class="pcard-sem">2025 · HPC</span><span class="pcard-domain d-hpc">HPC / Simulation</span></div>
+      <h3 class="pcard-title">Monte Carlo Bitcoin Price Prediction via HPC</h3>
+      <p class="pcard-course">High Performance Computing</p>
+      <p class="pcard-desc">Geometric Brownian Motion Monte Carlo simulation for Bitcoin price distribution modelling. Millions of simulation paths run in parallel using MPI (multi-node), OpenMP (multi-thread), and CUDA (GPU), achieving massive throughput over sequential baselines.</p>
+      <div class="pcard-metric">96% prediction accuracy</div>
+      <div class="pcard-chips"><span class="pcard-chip">CUDA</span><span class="pcard-chip">MPI</span><span class="pcard-chip">OpenMP</span><span class="pcard-chip">Monte Carlo</span><span class="pcard-chip">GBM</span></div>
+      <!--- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+    </div>
+
+    <div class="pcard" data-d="nlp">
+      <div class="pcard-top"><span class="pcard-sem">2025 · NLP</span><span class="pcard-domain d-nlp">NLP</span></div>
+      <h3 class="pcard-title">Help Request Detection from Tweets Using BERT</h3>
+      <p class="pcard-course">Natural Language Processing</p>
+      <p class="pcard-desc">Custom encoder–tokenizer model fine-tuned on BERT embeddings to classify tweets as genuine help requests or non-distress content. Achieves high precision in identifying emergency signals in noisy real-world social media text.</p>
+      <div class="pcard-metric">91% accuracy</div>
+      <div class="pcard-chips"><span class="pcard-chip">BERT</span><span class="pcard-chip">Transformers</span><span class="pcard-chip">Text Classification</span></div>
+      <!---<div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+    </div>
+
+  </div>
+
+  <div class="toggle-all-row">
+    <button id="toggleAllProjects" class="toggle-all-btn" type="button" aria-expanded="false" aria-controls="allProjectsWrap">
+      <span id="toggleAllLabel">View All Projects (17)</span>
+      <span id="toggleAllIcon" class="toggle-all-icon">↓</span>
+    </button>
+  </div>
+
+  <div id="allProjectsWrap" class="all-projects-wrap">
+    <div class="filter-strip">
+      <button class="fchip on" data-f="all">All</button>
+      <button class="fchip" data-f="ml">Deep Learning</button>
+      <button class="fchip" data-f="nlp">NLP</button>
+      <button class="fchip" data-f="iot">Robotics / IoT</button>
+      <button class="fchip" data-f="algo">Algorithms</button>
+      <button class="fchip" data-f="sys">Systems</button>
+      <button class="fchip" data-f="sec">Security</button>
+      <button class="fchip" data-f="sig">Signals</button>
+      <button class="fchip" data-f="hw">Hardware</button>
+    </div>
+
+    <div class="proj-grid">
+
+      <div class="pcard" data-d="ml">
+        <div class="pcard-top"><span class="pcard-sem">2024–25 · Medical AI</span><span class="pcard-domain d-ml">Medical AI</span></div>
+        <h3 class="pcard-title">Chest X-ray Disease Detection</h3>
+        <p class="pcard-course">Big Data Analytics (23AID302) · Extended at Amrita IMS</p>
+        <p class="pcard-desc">CNN-based chest X-ray classification pipeline scaled with Hadoop distributed infrastructure on the NIH ChestX-ray14 dataset. Extended during research internship to integrate LLM-based diagnostic reasoning for clinical-grade interpretations.</p>
+        <div class="pcard-chips"><span class="pcard-chip">CNN</span><span class="pcard-chip">Hadoop</span><span class="pcard-chip">NIH Dataset</span><span class="pcard-chip">LLMs</span></div>
+        <!--- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="iot">
+        <div class="pcard-top"><span class="pcard-sem">2024–25 · Robotics</span><span class="pcard-domain d-iot">Robotics / IoT</span></div>
+        <h3 class="pcard-title">Autonomous Robot: Navigation &amp; Intruder Detection</h3>
+        <p class="pcard-course">IoT &amp; Robotics (ROS) · Published SISCON 2025</p>
+        <p class="pcard-desc">Four-wheeled autonomous robot with ROS-based integration of A*, RRT, and DWA path-planning algorithms alongside Faster R-CNN real-time intruder detection. A* achieved optimal path length; DWA best for dynamic environments.</p>
+        <div class="pcard-chips"><span class="pcard-chip">ROS</span><span class="pcard-chip">A*</span><span class="pcard-chip">RRT</span><span class="pcard-chip">DWA</span><span class="pcard-chip">Faster R-CNN</span><span class="pcard-chip">SLAM</span></div>
+        <!-- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="nlp">
+        <div class="pcard-top"><span class="pcard-sem">2024 · Gen AI</span><span class="pcard-domain d-nlp">Generative AI</span></div>
+        <h3 class="pcard-title">Blood Report Analyser &amp; Medical Chatbot</h3>
+        <p class="pcard-course">Intro to AI &amp; ML (23AID205) · 23MAT204</p>
+        <p class="pcard-desc">AI system that parses blood test reports and provides personalised health insights through a conversational chatbot. Combines document understanding with NLP-driven question answering to make lab results accessible to patients.</p>
+        <div class="pcard-chips"><span class="pcard-chip">NLP</span><span class="pcard-chip">Document Parsing</span><span class="pcard-chip">Healthcare AI</span><span class="pcard-chip">Chatbot</span></div>
+    
+      </div>
+
+      <div class="pcard" data-d="iot">
+        <div class="pcard-top"><span class="pcard-sem">2024 · IoT</span><span class="pcard-domain d-iot">Accessibility</span></div>
+        <h3 class="pcard-title">Speech-to-Braille Conversion System</h3>
+        <p class="pcard-course">Modelling, Simulation &amp; Analysis (23AID201)</p>
+        <p class="pcard-desc">Real-time speech recognition system translating spoken language to Braille output for visually and hearing-impaired users. Integrates deep learning STT with Braille encoding and prosody transfer on Raspberry Pi for portability.</p>
+        <div class="pcard-chips"><span class="pcard-chip">Speech Recognition</span><span class="pcard-chip">Braille</span><span class="pcard-chip">Raspberry Pi</span><span class="pcard-chip">Prosody Transfer</span></div>
+       
+      </div>
+
+      <div class="pcard" data-d="sig">
+        <div class="pcard-top"><span class="pcard-sem">2024 · SDR</span><span class="pcard-domain d-sig">Signal Processing</span></div>
+        <h3 class="pcard-title">QPSK Communication System with PlutoSDR</h3>
+        <p class="pcard-course">Software Defined Radio</p>
+        <p class="pcard-desc">Full QPSK digital modulation system encoding 2 bits per symbol across four phase shifts (0°, 90°, 180°, 270°). Implemented on PlutoSDR hardware and validated for signal integrity end-to-end.</p>
+        <div class="pcard-chips"><span class="pcard-chip">QPSK</span><span class="pcard-chip">PlutoSDR</span><span class="pcard-chip">Digital Modulation</span><span class="pcard-chip">SDR</span></div>
+       
+      </div>
+
+      <div class="pcard" data-d="algo">
+        <div class="pcard-top"><span class="pcard-sem">2024 · Algorithms</span><span class="pcard-domain d-algo">Algorithms / ML</span></div>
+        <h3 class="pcard-title">Decision Trees via Binary Tree Implementation (CART)</h3>
+        <p class="pcard-course">Advanced Data Structures &amp; Algorithms (23AID204)</p>
+        <p class="pcard-desc">Custom CART decision tree with Gini impurity minimisation built from scratch (O(n·m·logn)), benchmarked against scikit-learn on Wine, Breast Cancer, and Iris datasets. Visualised with pydotplus and DOT-language export.</p>
+        <div class="pcard-chips"><span class="pcard-chip">CART</span><span class="pcard-chip">Gini Impurity</span><span class="pcard-chip">Binary Trees</span><span class="pcard-chip">scikit-learn</span></div>
+        <!-- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="sys">
+        <div class="pcard-top"><span class="pcard-sem">2024 · Systems</span><span class="pcard-domain d-sys">Full Stack</span></div>
+        <h3 class="pcard-title">Web-Based Health Screening &amp; Report Management</h3>
+        <p class="pcard-course">Database Management Systems &amp; UI</p>
+        <p class="pcard-desc">Interactive web application for health screening intake and medical report management. Structured PostgreSQL backend with a user-friendly web interface handling patient data, test results, and reporting — designed for clinical deployment.</p>
+        <div class="pcard-chips"><span class="pcard-chip">PostgreSQL</span><span class="pcard-chip">DBMS</span><span class="pcard-chip">Web UI</span><span class="pcard-chip">Healthcare</span></div>
+        <!---<div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="sys">
+        <div class="pcard-top"><span class="pcard-sem">2024 · OOP</span><span class="pcard-domain d-sys">Systems</span></div>
+        <h3 class="pcard-title">Library Management System</h3>
+        <p class="pcard-course">OOP (23AID111) &amp; DSA (23AID112)</p>
+        <p class="pcard-desc">Full-featured Python library app with pandas data handling, tkinter GUI, admin/student roles, automated fine tracking, email notifications, and data visualisation. Demonstrates OOP design patterns throughout.</p>
+        <div class="pcard-chips"><span class="pcard-chip">Python</span><span class="pcard-chip">pandas</span><span class="pcard-chip">tkinter</span><span class="pcard-chip">OOP</span></div>
+        <!-- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="ml">
+        <div class="pcard-top"><span class="pcard-sem">2024 · Edge AI</span><span class="pcard-domain d-ml">Computer Vision</span></div>
+        <h3 class="pcard-title">ML-Powered Autonomous Forklift</h3>
+        <p class="pcard-course">23MAT112 · Mechanics &amp; Material Informatics</p>
+        <p class="pcard-desc">CNN trained on 10 classes (fruits, directional arrows, humans) deployed on Raspberry Pi + ESP32S3 for edge inference. Forklift navigates via arrow detection, auto-stops on human detection. TFLite model for edge deployment.</p>
+        <div class="pcard-chips"><span class="pcard-chip">TFLite</span><span class="pcard-chip">Edge AI</span><span class="pcard-chip">ESP32</span><span class="pcard-chip">Raspberry Pi</span></div>
+        <!-- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="sec">
+        <div class="pcard-top"><span class="pcard-sem">2024 . CN</span><span class="pcard-domain d-sec">Cybersecurity</span></div>
+        <h3 class="pcard-title">Network Traffic Morphing Using GAN-SSL</h3>
+        <p class="pcard-course">AI &amp; Data Science Dept. · Amrita Vishwa Vidyapeetham</p>
+        <p class="pcard-desc">Hybrid framework combining GANs with Semi-Supervised Learning to generate realistic synthetic network traffic with minimal labelled data. Preserves statistical properties of real traffic for privacy-aware network systems.</p>
+        <div class="pcard-chips"><span class="pcard-chip">GANs</span><span class="pcard-chip">Semi-Supervised</span><span class="pcard-chip">Traffic Morphing</span><span class="pcard-chip">Network Privacy</span></div>
+        <!-- <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div> -->
+      </div>
+
+      <div class="pcard" data-d="sec">
+        <div class="pcard-top"><span class="pcard-sem">2025 · Crypto</span><span class="pcard-domain d-sec">Cryptography</span></div>
+        <h3 class="pcard-title">Breaking RSA Using Shor's Quantum Algorithm</h3>
+        <p class="pcard-course">Mathematics for Intelligent Systems 3 (23MAT303)</p>
+        <p class="pcard-desc">Mathematical analysis demonstrating how Shor's quantum algorithm factors the RSA modulus in polynomial time, breaking public-key cryptography. Explored post-quantum cryptography implications for internet security.</p>
+        <div class="pcard-chips"><span class="pcard-chip">Quantum Computing</span><span class="pcard-chip">RSA</span><span class="pcard-chip">Shor's Algorithm</span><span class="pcard-chip">Post-Quantum</span></div>
+        <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="pcard" data-d="ml">
+        <div class="pcard-top"><span class="pcard-sem">2023 · ML</span><span class="pcard-domain d-ml">Machine Learning</span></div>
+        <h3 class="pcard-title">Human Activity Recognition with MEMS Accelerometer</h3>
+        <p class="pcard-course">Electrical &amp; Electronics (EEE)</p>
+        <p class="pcard-desc">ML pipeline classifying 6 physical activities using MEMS accelerometer and gyroscope readings from 30 subjects at 50 Hz. Preprocessing with noise removal and dimensionality reduction across 561 features before supervised classification.</p>
+        <div class="pcard-chips"><span class="pcard-chip">MEMS</span><span class="pcard-chip">SVM</span><span class="pcard-chip">Signal Preprocessing</span><span class="pcard-chip">Gyroscope</span></div>
+        <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="pcard" data-d="iot">
+        <div class="pcard-top"><span class="pcard-sem">2023 · Robotics</span><span class="pcard-domain d-iot">Robotics</span></div>
+        <h3 class="pcard-title">Record &amp; Play Programmable Robotic Arm Car</h3>
+        <p class="pcard-course">Mechanics &amp; Material Informatics</p>
+        <p class="pcard-desc">Wi-Fi controlled robotic arm on a wheeled chassis via ESP32. Records operator joint trajectories and motor commands, then replays them autonomously — a mini pick-and-place crane with unlimited wireless range.</p>
+        <div class="pcard-chips"><span class="pcard-chip">ESP32</span><span class="pcard-chip">Wi-Fi Control</span><span class="pcard-chip">Servo Motors</span><span class="pcard-chip">Embedded Systems</span></div>
+        <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="pcard" data-d="algo">
+        <div class="pcard-top"><span class="pcard-sem">2023 · Bioinformatics</span><span class="pcard-domain d-algo">Bioinformatics</span></div>
+        <h3 class="pcard-title">Global Sequence Alignment — Hirschberg Algorithm and Needleman-Wunsch Algorithm</h3>
+        <p class="pcard-course">Bioinformatics</p>
+        <p class="pcard-desc">Space-efficient extension of Needleman-Wunsch using Hirschberg's divide-and-conquer strategy, reducing space from O(m×n) to O(min(m,n)) — critical for aligning large biological molecules under memory constraints.</p>
+        <p class="pcard-desc">Dynamic programming implementation of Needleman-Wunsch for global DNA/RNA/protein alignment using a PSSM with match scores, mismatch penalties, and gap penalties to find optimal alignment via traceback.</p>
+        <div class="pcard-chips"><span class="pcard-chip">Divide &amp; Conquer</span><span class="pcard-chip">Space Optimisation</span><span class="pcard-chip">Bioinformatics</span></div>
+        <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="pcard" data-d="hw">
+        <div class="pcard-top"><span class="pcard-sem">2023 · Hardware</span><span class="pcard-domain d-hw">Hardware / VLSI</span></div>
+        <h3 class="pcard-title">4-Bit Binary Multiplier in HDL</h3>
+        <p class="pcard-course">Elements of Computing 1 (EOC1)</p>
+        <p class="pcard-desc">4-bit binary multiplier implemented in HDL using AND gates, Half-Adders, Full-Adders, and an Add4 circuit. MULT4 chip uses 16 AND gates and 3 Add4 gates — foundational digital arithmetic from first principles.</p>
+        <div class="pcard-chips"><span class="pcard-chip">HDL</span><span class="pcard-chip">Half-Adder</span><span class="pcard-chip">Full-Adder</span><span class="pcard-chip">Digital Logic</span></div>
+        <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div>
+      </div>
+
+      <div class="pcard" data-d="sys">
+        <div class="pcard-top"><span class="pcard-sem">2023 · Systems</span><span class="pcard-domain d-sys">Systems / Games</span></div>
+        <h3 class="pcard-title">Hangman Game in Jack Language</h3>
+        <p class="pcard-course">Elements of Computing 2 (EOC2) · NAND-to-Tetris</p>
+        <p class="pcard-desc">Text-based Hangman game built from scratch in Jack. Features random word selection, incremental hangman figure rendering, character input handling, and win/lose logic — all in a low-level systems environment.</p>
+        <div class="pcard-chips"><span class="pcard-chip">Jack Language</span><span class="pcard-chip">NAND-to-Tetris</span><span class="pcard-chip">Low-Level Systems</span></div>
+        <div class="pcard-links"><a href="https://github.com/srinitha-pola" class="pcard-link" target="_blank">GitHub ↗</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-eyebrow">05 — Achievements</div>
+  <h2 class="sec-title">Recognition &amp;<br><em>leadership</em></h2>
+  <div class="ach-grid">
+
+    <div class="acard">
+      <div class="acard-icon ic-pub">📄</div>
+      <div>
+        <p class="acard-title">Published at SISCON 2025</p>
+        <p class="acard-when">19 Dec 2025 · International Conference</p>
+        <p class="acard-desc">Peer-reviewed paper on comparative evaluation of path-planning algorithms for autonomous robot navigation with real-time intruder detection.</p>
+        <span class="acard-badge">Conference Paper</span>
+      </div>
+    </div>
+
+    <div class="acard">
+      <div class="acard-icon ic-patent">💡</div>
+      <div>
+        <p class="acard-title">Indian Patent — Intelligent Medical Report Analysis &amp; Health Recommendation System</p>
+        <p class="acard-when">2025 · Application No. 202541059692</p>
+        <p class="acard-desc">Patent application for an AI system that analyses medical reports and generates personalised health recommendations. Filed, pending.</p>
+        <span class="acard-badge">Filed · Pending</span>
+      </div>
+    </div>
+
+    <div class="acard">
+      <div class="acard-icon ic-hack">🏆</div>
+      <div>
+        <p class="acard-title">WUST Hackathon 2025 — Finalist</p>
+        <p class="acard-when">May 2025 · Washington University of S&amp;T</p>
+        <p class="acard-desc">Selected finalist from hundreds of competing teams globally in an international AI hackathon.</p>
+        <span class="acard-badge">Finalist</span>
+      </div>
+    </div>
+
+    <div class="acard">
+      <div class="acard-icon ic-hack">🏆</div>
+      <div>
+        <p class="acard-title">Value Health Hackathon — Finalist</p>
+        <p class="acard-when">December 2024 · Healthcare AI</p>
+        <p class="acard-desc">Finalist at a healthcare-focused AI hackathon building health-tech solutions for real clinical challenges.</p>
+        <span class="acard-badge">Finalist</span>
+      </div>
+    </div>
+
+    <div class="acard">
+      <div class="acard-icon ic-org">🎓</div>
+      <div>
+        <p class="acard-title">Treasurer — Sadhana Club</p>
+        <p class="acard-when">2024–2025 · Amrita Vishwa Vidyapeetham</p>
+        <p class="acard-desc">Elected treasurer managing club finances and coordinating student initiatives and events.</p>
+        <span class="acard-badge">Leadership</span>
+      </div>
+    </div>
+
+    <div class="acard">
+      <div class="acard-icon ic-org">🤝</div>
+      <div>
+        <p class="acard-title">Volunteer — National Service Scheme</p>
+        <p class="acard-when">2023–2025 · Coimbatore</p>
+        <p class="acard-desc">Two-year commitment to community service activities across multiple initiatives in Coimbatore.</p>
+        <span class="acard-badge">Community Service</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-eyebrow">06 — Education</div>
+  <h2 class="sec-title">Academic <em>foundation</em></h2>
+  <div class="edu-list">
+
+    <div class="edu-item">
+      <div class="edu-yr">2023 – 2027<br>(Expected)</div>
+      <div>
+        <div class="edu-deg">B.Tech — Artificial Intelligence &amp; Data Science</div>
+        <div class="edu-school">Amrita Vishwa Vidyapeetham, Coimbatore · School of AI</div>
+        <div class="edu-score">CGPA <span>8.8 / 10.0</span></div>
+        <div class="sk-chips">
+          <span class="chip">Deep Learning</span><span class="chip">Advanced DSA</span><span class="chip">Big Data Analytics</span>
+          <span class="chip">DBMS</span><span class="chip">IoT &amp; Robotics</span><span class="chip">AI &amp; ML</span>
+          <span class="chip">Bioinformatics</span><span class="chip">Signal Processing</span><span class="chip">HPC</span>
+          <span class="chip">Computer Vision</span><span class="chip">NLP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-yr">2021 – 2023</div>
+      <div>
+        <div class="edu-deg">Intermediate (Class XII)</div>
+        <div class="edu-school">Narayana Junior College, Hyderabad</div>
+        <div class="edu-score">Score <span>96.6%</span></div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-yr">2019 – 2021</div>
+      <div>
+        <div class="edu-deg">Secondary School (Class X)</div>
+        <div class="edu-school">Narayana Olympiad School, Hyderabad</div>
+        <div class="edu-score">CGPA <span>10.0 / 10.0</span></div>
+        <div class="edu-note">Perfect score — consistent academic excellence from the start.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-eyebrow">07 — Contact</div>
+  <h2 class="sec-title">Let's <em>connect</em></h2>
+  <div class="contact-grid">
+    <div class="contact-body">
+      <p>
+        I'm actively looking for <strong>full-time roles in Data Science, Machine Learning, and AI Engineering</strong> starting 2027, as well as research collaborations and opportunities in <strong>Medical AI, Computer Vision, and LLMs</strong>.
+      </p>
+      <p>
+        Based in Hyderabad — currently studying and working in Coimbatore. Happy to connect for role discussions, research partnerships, or general conversations about AI and healthcare.
+      </p>
+      <a href="mailto:polasrinitha@gmail.com" class="btn btn-primary" style="margin-top:1rem;">✉ Send a Message</a>
+      <a href="Pola_Srinitha.pdf" class="btn btn-ghost" style="margin-top:1rem;" download>↓ Download Resume</a>
+    </div>
+    <div class="contact-links">
+      <a class="clink" href="mailto:polasrinitha@gmail.com">
+        <span class="clink-icon">✉</span>
+        <div><div class="clink-label">Email</div><div>polasrinitha@gmail.com</div></div>
+      </a>
+      <a class="clink" href="tel:+916304465363">
+        <span class="clink-icon">📱</span>
+        <div><div class="clink-label">Phone</div><div>+91 63044 65363</div></div>
+      </a>
+      <a class="clink" href="https://github.com/srinitha-pola" target="_blank">
+        <span class="clink-icon">⌥</span>
+        <div><div class="clink-label">GitHub</div><div>github.com/srinitha-pola</div></div>
+      </a>
+      <a class="clink" href="https://tinyurl.com/srinitha" target="_blank">
+        <span class="clink-icon">🔗</span>
+        <div><div class="clink-label">LinkedIn</div><div>tinyurl.com/srinitha</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Srinitha Pola — B.Tech AI &amp; Data Science, Amrita Vishwa Vidyapeetham</p>
+  <p>polasrinitha@gmail.com · github.com/srinitha-pola</p>
+</footer>
+
+<script>
+// Toggle all projects section
+const toggleBtn = document.getElementById('toggleAllProjects');
+const toggleWrap = document.getElementById('allProjectsWrap');
+const toggleLabel = document.getElementById('toggleAllLabel');
+if (toggleBtn && toggleWrap) {
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = toggleWrap.classList.toggle('open');
+    toggleBtn.classList.toggle('open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', isOpen);
+    toggleLabel.textContent = isOpen ? 'Hide Full Project List' : 'View All Projects (17)';
+    if (!isOpen) {
+      toggleBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+}
+
+// Filter
+const chips = document.querySelectorAll('.fchip');
+const cards = document.querySelectorAll('.pcard');
+chips.forEach(c => {
+  c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    const f = c.dataset.f;
+    cards.forEach(p => {
+      p.classList.toggle('hide', f !== 'all' && p.dataset.d !== f);
+    });
+  });
+});
+
+// Subtle constellation pulse animation
+const circles = document.querySelectorAll('#constellation .node-circle');
+circles.forEach((circle, i) => {
+  const base = parseFloat(circle.getAttribute('r'));
+  let t = i * 1.2;
+  function pulse() {
+    t += 0.018;
+    const r = base + Math.sin(t) * 1.5;
+    circle.setAttribute('r', r.toFixed(2));
+    requestAnimationFrame(pulse);
+  }
+  pulse();
+});
+
+// Scroll-triggered fade-in for sections
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.rcard, .pcard, .acard, .edu-item, .exp-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
